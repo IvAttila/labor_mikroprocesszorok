@@ -50,18 +50,7 @@ Kétszemélyes Pong játék STM32 Nucleo-F446ZE lapkán, egy OLED kijelzőhöz h
 | `Core/Src/pong.c` | Játéklogika, állapotgép, fizika, kirajzolás | Saját |
 | `Core/Src/main.c` | Inicializálás, ADC, timer, megszakítások | Saját (CubeMX-vázon) |
 
-## 5. Programszerkezet
-
-**Két ütem:**
-1. **Főciklus (`while(1)`):** a két potmétert beolvassa, egyszerű aluláteresztő szűréssel simítja (`x += (új − x)/4`), átadja a játéknak (`Pong_SetPaddleInputs`), majd kirajzolja a képet (`Pong_Render`).
-2. **TIM2 megszakítás (100 Hz):** `Pong_Tick()`, itt fut a játéklogika.
-
-**Adatfolyam egy képkockán:**
-ADC → szűrés → `Pong_SetPaddleInputs` → `Pong_Tick` (fizika és állapotgép, megszakításban) → `Pong_Render` (pillanatkép kritikus szakaszban, rajz a képpufferbe) → `OLED_UpdateScreen` (I2C).
-
-**Megosztott változók:** az `in_p1`, `in_p2` és `btn_flag` `volatile`, mert a megszakítás és a főciklus is használja.
-
-## 6. Játékmenet (állapotgép)
+## 5. Játékmenet (állapotgép)
 
 | Állapot | Mikor lép be | Történik | Kilép ha |
 |---|---|---|---|
@@ -71,7 +60,7 @@ ADC → szűrés → `Pong_SetPaddleInputs` → `Pong_Tick` (fizika és állapot
 | GOAL | Gól, nincs győztes | „GOL! P1/P2” felirat, a gólt szerző LED-je 1 s-ig világít | 1 s után → PLAY, a labda a gólt kapó játékos felé indul |
 | OVER | Valaki eléri az 5 pontot | „P1/P2 NYERT!”, a győztes LED-je 2 Hz-cel villog | gomb vagy 10 s → új meccs (READY) |
 
-## 7. Fizika
+## 6. Fizika
 
 - **Labda:** 2×2 px. Pozíciója `bx`, `by`, sebessége `vx`, `vy` (px/tick).
 - **Kezdés:** sebesség 0.6 px/tick, kezdőmagasság a pálya közepe körül ±15 px.
@@ -82,7 +71,7 @@ ADC → szűrés → `Pong_SetPaddleInputs` → `Pong_Tick` (fizika és állapot
 - **Kezdés:** Véletlen szám által döntődik el.
 
 
-## 8. Állítható paraméterek
+## 7. Állítható paraméterek
 
 **`pong.h`:**
 - `PONG_TICK_HZ` (100): a labdamozgás frekvenciája. Ha változtatod, a TIM2 beállítást is igazítani kell, és a sebességértékeket is át kell számolni.
@@ -96,7 +85,7 @@ ADC → szűrés → `Pong_SetPaddleInputs` → `Pong_Tick` (fizika és állapot
 - `MAX_BOUNCE_ANGLE`: az ütő szélén kipattanó labda maximális szöge.
 - `READY_TICKS`, `GOAL_TICKS`, `OVER_TICKS`: a visszaszámlálás, gólkésleltetés és meccsvég hossza.
 
-## 9. Build és feltöltés
+## 8. Build és feltöltés
 
 1. Nyisd meg a projektet STM32CubeIDE-ben, vagy generáld újra a CubeMX-ből a beállításokkal.
 2. Másold be a `pong.c`, `pong.h`, `main.c` (USER CODE részek) és az OLED fájlokat.
