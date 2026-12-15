@@ -1,6 +1,6 @@
 # Pong – teljes projektdokumentáció
 
-Kétszemélyes Pong játék STM32 Nucleo-F446ZE lapkán, egy OLED kijelzőhöz hozzákötve. A kijelzőt a Lab04-ben alkalmazott `OLED_*` könyvtár kezeli. Az ütőket két potméter, a labdát TIM2 megszakítás mozgatja, a gólt két LED jelzi.
+Kétszemélyes Pong játék STM32 Nucleo-F446ZE lapkán, egy OLED kijelzőhöz hozzákötve. A kijelzőt a Lab04-ben alkalmazott `OLED` könyvtár kezeli. Az ütőket két potméter, a labdát TIM2 megszakítás mozgatja, a gólt két LED jelzi.
 
 ![](Pong.png)
 
@@ -61,7 +61,7 @@ ADC → szűrés → `Pong_SetPaddleInputs` → `Pong_Tick` (fizika és állapot
 
 **Megosztott változók:** az `in_p1`, `in_p2` és `btn_flag` `volatile`, mert a megszakítás és a főciklus is használja.
 
-## 7. Játékmenet (állapotgép)
+## 6. Játékmenet (állapotgép)
 
 | Állapot | Mikor lép be | Történik | Kilép ha |
 |---|---|---|---|
